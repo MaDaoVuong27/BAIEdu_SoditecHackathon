@@ -17,7 +17,6 @@ import {
   Repeat,
   Loader2,
   BookOpen,
-  AlertCircle,
 } from 'lucide-react';
 import { SAMPLE_LECTURES } from '../data/sampleLectures';
 import { ALL_STUDY_METHODS, STUDY_METHODS, type StudyMethod } from '../types/study';
@@ -217,9 +216,9 @@ export default function CreatePlan() {
               >
                 {/* Sample Lectures Quick Pick */}
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">
-                    Chọn nhanh 1 trong 3 bộ bài giảng mẫu (Demo tức thì)
-                  </label>
+                  <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">
+                    Bài giảng tham khảo
+                  </h2>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     {SAMPLE_LECTURES.map((sample) => {
                       const isSel = selectedSampleId === sample.id;
@@ -499,9 +498,7 @@ export default function CreatePlan() {
                       <Loader2 className="w-8 h-8 animate-spin" />
                     </div>
                     <h2 className="text-xl font-bold mb-2">
-                      {settings.geminiApiKey
-                        ? 'Gemini 2.5 Flash đang thiết kế lộ trình cho bạn...'
-                        : 'Smart Offline Parser đang phân tích bài giảng...'}
+                      Đang chuẩn bị lộ trình học tập…
                     </h2>
                     <p className="text-xs text-slate-500 dark:text-slate-400 mb-6">
                       Quá trình này chỉ mất vài giây.
@@ -538,25 +535,14 @@ export default function CreatePlan() {
                 ) : (
                   <>
                     <div className="rounded-xl bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 p-5 space-y-4">
-                      <div className="flex items-start justify-between gap-4">
-                        <div>
-                          <div className="text-xs font-semibold text-violet-600 dark:text-violet-400 uppercase tracking-wider">
-                            Xác nhận cấu hình kế hoạch
-                          </div>
-                          <h2 className="text-xl font-bold mt-1 flex items-center gap-2">
-                            <BookOpen className="w-5 h-5 text-violet-500" />
-                            {subjectName}
-                          </h2>
+                      <div>
+                        <div className="text-xs font-semibold text-violet-600 dark:text-violet-400 uppercase tracking-wider">
+                          Xác nhận cấu hình kế hoạch
                         </div>
-                        <span
-                          className={`px-3 py-1 rounded-full text-xs font-semibold border ${
-                            settings.geminiApiKey
-                              ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border-emerald-500/30'
-                              : 'bg-amber-500/15 text-amber-600 dark:text-amber-300 border-amber-500/30'
-                          }`}
-                        >
-                          {settings.geminiApiKey ? '✦ Chế độ Gemini 2.5 Flash' : '⚡ Chế độ Smart Offline'}
-                        </span>
+                        <h2 className="text-xl font-bold mt-1 flex items-center gap-2">
+                          <BookOpen className="w-5 h-5 text-violet-500" />
+                          {subjectName}
+                        </h2>
                       </div>
 
                       <div className="grid grid-cols-3 gap-3 pt-2">
@@ -592,15 +578,6 @@ export default function CreatePlan() {
                         </div>
                       </div>
                     </div>
-
-                    {!settings.geminiApiKey && (
-                      <div className="flex items-start gap-3 p-4 rounded-xl bg-amber-500/10 border border-amber-500/25 text-xs text-amber-800 dark:text-amber-200">
-                        <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-amber-500" />
-                        <div>
-                          Bạn chưa nhập Gemini API Key, nên hệ thống sẽ dùng <strong>Smart Offline Parser</strong> để tách trực tiếp bài giảng và tạo đầy đủ Flashcard, Active Recall, Feynman & Spaced Repetition. Bạn có thể thêm API Key bất cứ lúc nào tại mục <strong>Cài đặt</strong>.
-                        </div>
-                      </div>
-                    )}
 
                     {errorMsg && (
                       <div className="p-3.5 rounded-xl bg-rose-500/15 border border-rose-500/30 text-xs text-rose-600 dark:text-rose-300">

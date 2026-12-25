@@ -10,7 +10,8 @@ import {
   LogIn,
   LogOut,
   BookMarked,
-  Sparkles,
+  CalendarDays,
+  LibraryBig,
   Headphones,
 } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
@@ -60,7 +61,7 @@ export default function Sidebar() {
   const navigate = useNavigate();
   const { user, logout } = useAuth();
   const { theme, toggleTheme } = useTheme();
-  const { plans, settings } = useStudy();
+  const { plans } = useStudy();
   const { isPlaying } = useAudio();
   const [authModalOpen, setAuthModalOpen] = useState(false);
 
@@ -114,6 +115,8 @@ export default function Sidebar() {
             badge={plans.length}
           />
         )}
+        <SidebarItem icon={CalendarDays} label="Lịch cá nhân" to="/calendar" active={isActive('/calendar')} />
+        <SidebarItem icon={LibraryBig} label="Kho học liệu" to="/library" active={isActive('/library')} />
 
         <SidebarItem
           icon={Headphones}
@@ -130,25 +133,6 @@ export default function Sidebar() {
         />
 
         <div className="flex-1" />
-
-        {/* Gemini status indicator dot */}
-        <Link
-          to="/settings"
-          title={settings.geminiApiKey ? 'Gemini AI đã kết nối' : 'Đang dùng chế độ Offline Parser'}
-          className="w-full flex flex-col items-center gap-0.5 py-1.5 px-1 rounded-xl text-white/50 hover:text-white hover:bg-white/10 transition-all shrink-0"
-        >
-          <div className="relative">
-            <Sparkles className="w-4 h-4" />
-            <span
-              className={`absolute -top-0.5 -right-1 w-2 h-2 rounded-full ${
-                settings.geminiApiKey ? 'bg-emerald-400' : 'bg-amber-400'
-              }`}
-            />
-          </div>
-          <span className="text-[8px] font-medium">
-            {settings.geminiApiKey ? 'AI Live' : 'Offline'}
-          </span>
-        </Link>
 
         <div className="w-8 h-px bg-white/10 my-0.5 shrink-0" />
 

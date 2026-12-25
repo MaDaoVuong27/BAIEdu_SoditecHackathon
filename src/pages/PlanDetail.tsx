@@ -11,7 +11,6 @@ import {
   Layers,
   Brain,
   MessageSquareText,
-  Sparkles,
   Info,
 } from 'lucide-react';
 import { useStudy } from '../contexts/StudyContext';
@@ -92,9 +91,7 @@ export default function PlanDetail() {
           <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
             <div className="space-y-2 max-w-2xl">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-xs font-semibold">
-                <Sparkles className="w-3.5 h-3.5" />
-                {plan.generatedBy === 'gemini' ? 'Tạo bởi Gemini 2.5 Flash' : 'Tạo bởi Smart Offline Parser'}
-                <span>•</span>
+                <Calendar className="w-3.5 h-3.5" />
                 <span>{plan.schedule.weeks} tuần ({plan.schedule.sessionsPerWeek} buổi/tuần)</span>
               </div>
               <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">{plan.subjectName}</h1>

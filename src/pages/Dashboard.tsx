@@ -18,9 +18,10 @@ import { useStudy } from '../contexts/StudyContext';
 import { useAuth } from '../contexts/AuthContext';
 import { STUDY_METHODS } from '../types/study';
 import { daysBetween, toDateStr } from '../lib/studyGenerator';
+import { AcademicOverview } from '../components/SemesterUI';
 
 export default function Dashboard() {
-  const { plans, stats, settings, toggleReviewSession, deletePlan } = useStudy();
+  const { plans, stats, toggleReviewSession, deletePlan } = useStudy();
   const { user } = useAuth();
   const navigate = useNavigate();
 
@@ -94,7 +95,7 @@ export default function Dashboard() {
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-violet-500/10 text-violet-600 dark:text-violet-300 border border-violet-500/20 mb-2">
               <Sparkles className="w-3.5 h-3.5" />
-              StudyFlow AI • {settings.geminiApiKey ? 'Gemini 2.5 Flash Active' : 'Smart Offline Mode'}
+              StudyFlow AI
             </div>
             <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">
               Chào {user?.name || 'bạn'}, sẵn sàng chinh phục kỳ thi chưa?
@@ -111,6 +112,8 @@ export default function Dashboard() {
             Tạo kế hoạch mới
           </button>
         </div>
+
+        <AcademicOverview />
 
         {/* Stat Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -279,127 +282,128 @@ export default function Dashboard() {
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-lg font-bold flex items-center gap-2">
               <BookOpen className="w-5 h-5 text-violet-500" />
-              Kế hoạch học tập của bạn ({plans.length})
+              Kế hoạch học tập của bạn
             </h2>
           </div>
 
-          {plans.length === 0 ? (
-            <div className="rounded-2xl bg-white dark:bg-slate-900/70 border border-dashed border-slate-300 dark:border-white/15 p-12 text-center">
-              <Sparkles className="w-10 h-10 text-violet-500 mx-auto mb-3" />
-              <h3 className="text-base font-bold mb-1">Chưa có kế hoạch học tập nào</h3>
-              <p className="text-sm text-slate-500 dark:text-slate-400 mb-5 max-w-md mx-auto">
-                Dán bài giảng hoặc chọn bộ đề cương mẫu để AI tự động chia lộ trình theo tuần kèm Flashcard, Active Recall và Feynman.
-              </p>
-              <button
-                onClick={() => navigate('/create')}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-sm font-semibold cursor-pointer"
-              >
-                <Plus className="w-4 h-4" /> Tạo kế hoạch đầu tiên
-              </button>
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-              {plans.map((plan) => {
-                const doneCount = plan.lessons.filter((l) => l.completed).length;
-                const pct =
-                  plan.lessons.length > 0
-                    ? Math.round((doneCount / plan.lessons.length) * 100)
-                    : 0;
-                const daysLeft = daysBetween(today, plan.schedule.examDate);
-                const nextLesson = plan.lessons.find((l) => !l.completed) ?? plan.lessons[0];
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <motion.article
+              whileHover={{ y: -2 }}
+              className="rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-white/10 overflow-hidden shadow-sm hover:border-violet-500/40 transition-all flex flex-col"
+            >
+              <div className="bg-gradient-to-r from-violet-600 to-indigo-600 px-5 py-4 text-white">
+                <p className="mb-1 text-xs font-medium text-white/90">Học kỳ 2026.1 · 2 buổi ôn</p>
+                <h3 className="text-lg font-bold">Chủ nghĩa xã hội khoa học</h3>
+              </div>
+              <div className="flex flex-1 flex-col items-start gap-4 p-5">
+                <p className="text-sm text-slate-600 dark:text-slate-300">Ôn sứ mệnh lịch sử của giai cấp công nhân và luyện phân biệt điều kiện khách quan với nhân tố chủ quan.</p>
+                <Link
+                  to="/plan/cnxh"
+                  aria-label="Xem lộ trình Chủ nghĩa xã hội khoa học"
+                  className="mt-auto inline-flex items-center gap-1.5 rounded-lg bg-violet-600 px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-violet-500"
+                >
+                  Xem lộ trình <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </Link>
+              </div>
+            </motion.article>
+            {plans.map((plan) => {
+              const doneCount = plan.lessons.filter((l) => l.completed).length;
+              const pct =
+                plan.lessons.length > 0
+                  ? Math.round((doneCount / plan.lessons.length) * 100)
+                  : 0;
+              const daysLeft = daysBetween(today, plan.schedule.examDate);
+              const nextLesson = plan.lessons.find((l) => !l.completed) ?? plan.lessons[0];
 
-                return (
-                  <motion.div
-                    key={plan.id}
-                    whileHover={{ y: -2 }}
-                    className="rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-white/10 overflow-hidden shadow-sm hover:border-violet-500/40 transition-all flex flex-col"
-                  >
-                    {/* Top Gradient Banner */}
-                    <div className={`bg-gradient-to-r ${plan.color} px-5 py-4 text-white flex items-start justify-between gap-3`}>
-                      <div className="min-w-0">
-                        <div className="flex items-center gap-2 text-[11px] text-white/80 font-medium mb-1">
-                          <span>{plan.schedule.weeks} tuần • {plan.lessons.length} bài học</span>
-                          <span>•</span>
-                          <span>{plan.generatedBy === 'gemini' ? '✦ Gemini AI' : '⚡ Offline Parser'}</span>
-                        </div>
-                        <h3 className="text-lg font-bold truncate">{plan.subjectName}</h3>
+              return (
+                <motion.div
+                  key={plan.id}
+                  whileHover={{ y: -2 }}
+                  className="rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-white/10 overflow-hidden shadow-sm hover:border-violet-500/40 transition-all flex flex-col"
+                >
+                  {/* Top Gradient Banner */}
+                  <div className={`bg-gradient-to-r ${plan.color} px-5 py-4 text-white flex items-start justify-between gap-3`}>
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-2 text-[11px] text-white/80 font-medium mb-1">
+                        <span>{plan.schedule.weeks} tuần • {plan.lessons.length} bài học</span>
                       </div>
-                      <button
-                        onClick={() => {
-                          if (window.confirm(`Xóa kế hoạch "${plan.subjectName}"?`)) {
-                            deletePlan(plan.id);
-                          }
-                        }}
-                        title="Xóa kế hoạch"
-                        className="p-1.5 rounded-lg bg-black/15 hover:bg-black/30 text-white/80 hover:text-white transition-colors cursor-pointer"
-                      >
-                        <Trash2 className="w-4 h-4" />
-                      </button>
+                      <h3 className="text-lg font-bold truncate">{plan.subjectName}</h3>
                     </div>
+                    <button
+                      onClick={() => {
+                        if (window.confirm(`Xóa kế hoạch "${plan.subjectName}"?`)) {
+                          deletePlan(plan.id);
+                        }
+                      }}
+                      title="Xóa kế hoạch"
+                      className="p-1.5 rounded-lg bg-black/15 hover:bg-black/30 text-white/80 hover:text-white transition-colors cursor-pointer"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </button>
+                  </div>
 
-                    {/* Body */}
-                    <div className="p-5 flex-1 flex flex-col gap-4">
-                      <p className="text-xs text-slate-600 dark:text-slate-400 line-clamp-2">
-                        {plan.description}
-                      </p>
+                  {/* Body */}
+                  <div className="p-5 flex-1 flex flex-col gap-4">
+                    <p className="text-xs text-slate-600 dark:text-slate-400 line-clamp-2">
+                      {plan.description}
+                    </p>
 
-                      {/* Methods badges */}
-                      <div className="flex flex-wrap gap-1.5">
-                        {plan.methods.map((m) => (
-                          <span
-                            key={m}
-                            className={`text-[11px] font-medium px-2.5 py-0.5 rounded-full border ${STUDY_METHODS[m].badgeColor}`}
-                          >
-                            {STUDY_METHODS[m].shortLabel}
-                          </span>
-                        ))}
-                      </div>
-
-                      {/* Progress Bar */}
-                      <div>
-                        <div className="flex items-center justify-between text-xs mb-1.5">
-                          <span className="text-slate-500 dark:text-slate-400 font-medium">
-                            Tiến độ: {doneCount}/{plan.lessons.length} bài
-                          </span>
-                          <span className="font-bold text-violet-600 dark:text-violet-400">{pct}%</span>
-                        </div>
-                        <div className="h-2 rounded-full bg-slate-100 dark:bg-white/10 overflow-hidden">
-                          <div
-                            className={`h-full rounded-full bg-gradient-to-r ${plan.color} transition-all duration-500`}
-                            style={{ width: `${pct}%` }}
-                          />
-                        </div>
-                      </div>
-
-                      {/* Footer actions */}
-                      <div className="pt-2 mt-auto border-t border-slate-100 dark:border-white/10 flex items-center justify-between gap-2">
-                        <span className="inline-flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
-                          <Clock className="w-3.5 h-3.5" />
-                          {daysLeft >= 0 ? `Còn ${daysLeft} ngày đến thi` : 'Đã qua ngày thi'}
+                    {/* Methods badges */}
+                    <div className="flex flex-wrap gap-1.5">
+                      {plan.methods.map((m) => (
+                        <span
+                          key={m}
+                          className={`text-[11px] font-medium px-2.5 py-0.5 rounded-full border ${STUDY_METHODS[m].badgeColor}`}
+                        >
+                          {STUDY_METHODS[m].shortLabel}
                         </span>
-                        <div className="flex items-center gap-2">
-                          <Link
-                            to={`/plan/${plan.id}`}
-                            className="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 dark:border-white/15 hover:bg-slate-100 dark:hover:bg-white/10 transition-colors"
-                          >
-                            Xem lộ trình
-                          </Link>
-                          {nextLesson && (
-                            <Link
-                              to={`/plan/${plan.id}/lesson/${nextLesson.id}`}
-                              className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-violet-600 hover:bg-violet-500 text-white transition-colors"
-                            >
-                              Học tiếp <ArrowRight className="w-3.5 h-3.5" />
-                            </Link>
-                          )}
-                        </div>
+                      ))}
+                    </div>
+
+                    {/* Progress Bar */}
+                    <div>
+                      <div className="flex items-center justify-between text-xs mb-1.5">
+                        <span className="text-slate-500 dark:text-slate-400 font-medium">
+                          Tiến độ: {doneCount}/{plan.lessons.length} bài
+                        </span>
+                        <span className="font-bold text-violet-600 dark:text-violet-400">{pct}%</span>
+                      </div>
+                      <div className="h-2 rounded-full bg-slate-100 dark:bg-white/10 overflow-hidden">
+                        <div
+                          className={`h-full rounded-full bg-gradient-to-r ${plan.color} transition-all duration-500`}
+                          style={{ width: `${pct}%` }}
+                        />
                       </div>
                     </div>
-                  </motion.div>
-                );
-              })}
-            </div>
-          )}
+
+                    {/* Footer actions */}
+                    <div className="pt-2 mt-auto border-t border-slate-100 dark:border-white/10 flex items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
+                        <Clock className="w-3.5 h-3.5" />
+                        {daysLeft >= 0 ? `Còn ${daysLeft} ngày đến thi` : 'Đã qua ngày thi'}
+                      </span>
+                      <div className="flex items-center gap-2">
+                        <Link
+                          to={`/plan/${plan.id}`}
+                          className="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 dark:border-white/15 hover:bg-slate-100 dark:hover:bg-white/10 transition-colors"
+                        >
+                          Xem lộ trình
+                        </Link>
+                        {nextLesson && (
+                          <Link
+                            to={`/plan/${plan.id}/lesson/${nextLesson.id}`}
+                            className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-violet-600 hover:bg-violet-500 text-white transition-colors"
+                          >
+                            Học tiếp <ArrowRight className="w-3.5 h-3.5" />
+                          </Link>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                </motion.div>
+              );
+            })}
+          </div>
         </section>
       </div>
     </div>
