@@ -76,7 +76,7 @@ export default function Sidebar() {
         {/* Brand Logo */}
         <Link
           to="/"
-          title="StudyFlow AI"
+          title="BAIEdu"
           className="w-10 h-10 bg-gradient-to-br from-violet-500 to-indigo-600 hover:from-violet-400 hover:to-indigo-500 rounded-xl flex items-center justify-center transition-all shadow-lg shadow-violet-900/40 mb-1 shrink-0"
         >
           <GraduationCap className="w-5 h-5 text-white" />

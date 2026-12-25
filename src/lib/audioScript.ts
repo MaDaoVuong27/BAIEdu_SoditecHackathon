@@ -179,7 +179,7 @@ export function generateAudioScriptOffline(
   return `# Podcast Ôn Bài: ${lesson.title}
 
 ## Mở đầu
-Chào bạn, chào mừng quay lại với chuyên mục nghe ôn bài của StudyFlow AI. Hôm nay chúng ta cùng ôn tập Bài ${lesson.order} môn ${subjectName}, với chủ đề: ${lesson.title}. Hãy thả lỏng, đeo tai nghe và lắng nghe những kiến thức trọng tâm nhất nhé.
+Chào bạn, chào mừng quay lại với chuyên mục nghe ôn bài của BAIEdu. Hôm nay chúng ta cùng ôn tập Bài ${lesson.order} môn ${subjectName}, với chủ đề: ${lesson.title}. Hãy thả lỏng, đeo tai nghe và lắng nghe những kiến thức trọng tâm nhất nhé.
 
 ## Các ý chính cần nắm
 ${mainBody}

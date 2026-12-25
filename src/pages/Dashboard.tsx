@@ -95,7 +95,7 @@ export default function Dashboard() {
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-violet-500/10 text-violet-600 dark:text-violet-300 border border-violet-500/20 mb-2">
               <Sparkles className="w-3.5 h-3.5" />
-              StudyFlow AI
+              BAIEdu
             </div>
             <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">
               Chào {user?.name || 'bạn'}, sẵn sàng chinh phục kỳ thi chưa?

@@ -1,4 +1,4 @@
-# StudyFlow
+# BAIEdu
 
 A React/Vite prototype for learning and experimenting with AI workflows.
 
