@@ -38,17 +38,17 @@ function SidebarItem({
       to={to}
       title={label}
       className={`
-        relative w-full flex flex-col items-center gap-0.5 py-2 px-1 rounded-xl transition-all
+        relative w-full flex flex-col items-center gap-1 py-2 px-1 rounded-xl transition-all
         ${active
           ? 'bg-white/15 text-white shadow-sm'
-          : 'text-white/50 hover:text-white hover:bg-white/10'
+          : 'text-white/70 hover:text-white hover:bg-white/10'
         }
       `}
     >
-      <Icon className="w-4 h-4" />
-      <span className="text-[9px] font-medium leading-tight text-center">{label}</span>
+      <Icon className="w-4 h-4 shrink-0" />
+      <span className="text-[10px] font-medium leading-tight text-center">{label}</span>
       {badge !== undefined && badge > 0 && (
-        <span className="absolute top-1 right-1.5 min-w-[14px] h-[14px] px-1 rounded-full bg-amber-500 text-[9px] font-bold text-slate-950 flex items-center justify-center">
+        <span className="absolute top-1 right-1 min-w-[15px] h-[15px] px-1 rounded-full bg-amber-400 text-[9px] font-bold text-slate-950 flex items-center justify-center">
           {badge}
         </span>
       )}
@@ -72,7 +72,7 @@ export default function Sidebar() {
 
   return (
     <>
-      <aside className="w-[72px] bg-[#160c2e] flex flex-col items-center py-3 px-1.5 gap-1 border-r border-white/10 shrink-0 h-full overflow-y-auto">
+      <aside className="w-[76px] bg-[#160c2e] flex flex-col items-center py-3 px-1.5 gap-1 border-r border-white/10 shrink-0 h-full overflow-y-auto">
         {/* Brand Logo */}
         <Link
           to="/"
@@ -86,14 +86,14 @@ export default function Sidebar() {
         <button
           onClick={() => navigate('/create')}
           title="Tạo kế hoạch mới"
-          className={`w-full flex flex-col items-center gap-0.5 py-2 px-1 rounded-xl transition-all shrink-0 ${
+          className={`w-full cursor-pointer flex flex-col items-center gap-1 py-2 px-1 rounded-xl transition-all shrink-0 ${
             isActive('/create')
               ? 'bg-violet-500 text-white shadow-md shadow-violet-900/50'
               : 'bg-violet-600/90 hover:bg-violet-500 text-white'
           }`}
         >
           <Plus className="w-4 h-4" />
-          <span className="text-[9px] font-semibold">Tạo mới</span>
+          <span className="text-[10px] font-semibold">Tạo mới</span>
         </button>
 
         <div className="w-8 h-px bg-white/10 my-1 shrink-0" />
@@ -115,8 +115,8 @@ export default function Sidebar() {
             badge={plans.length}
           />
         )}
-        <SidebarItem icon={CalendarDays} label="Lịch cá nhân" to="/calendar" active={isActive('/calendar')} />
-        <SidebarItem icon={LibraryBig} label="Kho học liệu" to="/library" active={isActive('/library')} />
+        <SidebarItem icon={CalendarDays} label="Lịch tuần" to="/calendar" active={isActive('/calendar')} />
+        <SidebarItem icon={LibraryBig} label="Học liệu" to="/library" active={isActive('/library')} />
 
         <SidebarItem
           icon={Headphones}
@@ -140,10 +140,10 @@ export default function Sidebar() {
         <button
           onClick={toggleTheme}
           title={theme === 'dark' ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối'}
-          className="w-full flex flex-col items-center gap-0.5 py-1.5 px-1 rounded-xl text-white/50 hover:text-white hover:bg-white/10 transition-all shrink-0"
+          className="w-full cursor-pointer flex flex-col items-center gap-1 py-1.5 px-1 rounded-xl text-white/70 hover:text-white hover:bg-white/10 transition-all shrink-0"
         >
           {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-          <span className="text-[9px] font-medium">{theme === 'dark' ? 'Sáng' : 'Tối'}</span>
+          <span className="text-[10px] font-medium">{theme === 'dark' ? 'Sáng' : 'Tối'}</span>
         </button>
 
         {/* Auth */}
@@ -171,10 +171,10 @@ export default function Sidebar() {
           <button
             onClick={() => setAuthModalOpen(true)}
             title="Đăng nhập"
-            className="w-full flex flex-col items-center gap-0.5 py-1.5 px-1 rounded-xl text-white/50 hover:text-white hover:bg-white/10 transition-all mt-0.5 shrink-0"
+            className="w-full cursor-pointer flex flex-col items-center gap-1 py-1.5 px-1 rounded-xl text-white/70 hover:text-white hover:bg-white/10 transition-all mt-0.5 shrink-0"
           >
             <LogIn className="w-4 h-4" />
-            <span className="text-[9px] font-medium">Đăng nhập</span>
+            <span className="text-[10px] font-medium">Đăng nhập</span>
           </button>
         )}
       </aside>

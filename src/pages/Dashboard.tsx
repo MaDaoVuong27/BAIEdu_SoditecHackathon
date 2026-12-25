@@ -88,8 +88,8 @@ export default function Dashboard() {
   }, [plans, today]);
 
   return (
-    <div className="min-h-full bg-slate-50 dark:bg-[#0b0918] text-slate-900 dark:text-slate-100">
-      <div className="max-w-6xl mx-auto px-5 sm:px-8 py-8 space-y-8">
+    <div className="min-h-full bg-slate-50 dark:bg-[#0b0918] text-slate-900 dark:text-slate-100 pb-24">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 py-8 space-y-7">
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
@@ -289,21 +289,58 @@ export default function Dashboard() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             <motion.article
               whileHover={{ y: -2 }}
-              className="rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-white/10 overflow-hidden shadow-sm hover:border-violet-500/40 transition-all flex flex-col"
+              className="rounded-2xl bg-white dark:bg-slate-900/75 border border-slate-200/90 dark:border-white/10 overflow-hidden shadow-sm hover:border-violet-500/40 transition-all flex flex-col"
             >
-              <div className="bg-gradient-to-r from-violet-600 to-indigo-600 px-5 py-4 text-white">
-                <p className="mb-1 text-xs font-medium text-white/90">Học kỳ 2026.1 · 2 buổi ôn</p>
-                <h3 className="text-lg font-bold">Chủ nghĩa xã hội khoa học</h3>
+              <div className="bg-gradient-to-r from-violet-600 to-indigo-600 px-5 py-4 text-white flex items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <div className="flex items-center gap-2 text-[11px] text-white/85 font-medium mb-1">
+                    <span>Học kỳ 2026.1 • 2 buổi ôn trọng tâm</span>
+                  </div>
+                  <h3 className="text-lg font-bold truncate">Chủ nghĩa xã hội khoa học</h3>
+                </div>
+                <span className="shrink-0 rounded-lg bg-white/15 px-2.5 py-1 text-[11px] font-bold">
+                  CNXH
+                </span>
               </div>
-              <div className="flex flex-1 flex-col items-start gap-4 p-5">
-                <p className="text-sm text-slate-600 dark:text-slate-300">Ôn sứ mệnh lịch sử của giai cấp công nhân và luyện phân biệt điều kiện khách quan với nhân tố chủ quan.</p>
-                <Link
-                  to="/plan/cnxh"
-                  aria-label="Xem lộ trình Chủ nghĩa xã hội khoa học"
-                  className="mt-auto inline-flex items-center gap-1.5 rounded-lg bg-violet-600 px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-violet-500"
-                >
-                  Xem lộ trình <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                </Link>
+
+              <div className="p-5 flex-1 flex flex-col gap-4">
+                <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                  Ôn sứ mệnh lịch sử của giai cấp công nhân, luyện phân biệt điều kiện khách quan với nhân tố chủ quan kèm đề cương & bản thu Voice.
+                </p>
+
+                <div className="flex flex-wrap gap-1.5">
+                  <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border border-violet-500/30 bg-violet-500/10 text-violet-700 dark:text-violet-300">
+                    Đề cương 2026.1
+                  </span>
+                  <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border border-sky-500/30 bg-sky-500/10 text-sky-700 dark:text-sky-300">
+                    CLB HTHT 2025.1
+                  </span>
+                  <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">
+                    10 Voice MP3
+                  </span>
+                </div>
+
+                <div className="pt-3 mt-auto border-t border-slate-100 dark:border-white/10 flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
+                    <Clock className="w-3.5 h-3.5" />
+                    35 phút · Bài giảng & Đề thi
+                  </span>
+                  <div className="flex items-center gap-2">
+                    <Link
+                      to="/library?code=CNXH"
+                      className="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 dark:border-white/15 hover:bg-slate-100 dark:hover:bg-white/10 transition-colors"
+                    >
+                      Tài liệu
+                    </Link>
+                    <Link
+                      to="/plan/cnxh"
+                      aria-label="Xem lộ trình Chủ nghĩa xã hội khoa học"
+                      className="inline-flex items-center gap-1 rounded-lg bg-violet-600 px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-violet-500"
+                    >
+                      Vào ôn ngay <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                    </Link>
+                  </div>
+                </div>
               </div>
             </motion.article>
             {plans.map((plan) => {

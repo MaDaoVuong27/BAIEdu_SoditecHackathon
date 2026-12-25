@@ -76,7 +76,7 @@ export default function AudioPlayerBar() {
   };
 
   return (
-    <div className="fixed bottom-4 left-4 right-4 sm:left-[88px] sm:right-6 z-50 pointer-events-none flex flex-col items-end">
+    <div className="fixed bottom-4 left-4 right-4 sm:left-[92px] sm:right-6 z-50 pointer-events-none flex flex-col items-end">
       {/* Expandable Live-Highlighted Script Drawer */}
       <AnimatePresence>
         {showScriptDrawer && (
@@ -85,7 +85,7 @@ export default function AudioPlayerBar() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.98 }}
             transition={{ duration: 0.2 }}
-            className="pointer-events-auto w-full max-w-2xl mb-3 rounded-2xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border border-slate-200 dark:border-white/15 shadow-2xl overflow-hidden flex flex-col max-h-[55vh]"
+            className="pointer-events-auto w-full max-w-2xl mb-3 rounded-2xl bg-white/95 dark:bg-slate-900/95 text-slate-900 dark:text-slate-100 backdrop-blur-xl border border-slate-200 dark:border-white/15 shadow-2xl overflow-hidden flex flex-col max-h-[55vh]"
           >
             <div className="px-4 py-3 border-b border-slate-200 dark:border-white/10 flex items-center justify-between gap-3 bg-slate-50/80 dark:bg-white/[0.03]">
               <div className="flex items-center gap-2 min-w-0">
@@ -159,7 +159,7 @@ export default function AudioPlayerBar() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 12 }}
-            className="pointer-events-auto w-full max-w-sm mb-3 rounded-2xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border border-slate-200 dark:border-white/15 shadow-2xl p-4 space-y-4"
+            className="pointer-events-auto w-full max-w-sm mb-3 rounded-2xl bg-white/95 dark:bg-slate-900/95 text-slate-900 dark:text-slate-100 backdrop-blur-xl border border-slate-200 dark:border-white/15 shadow-2xl p-4 space-y-4"
           >
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
